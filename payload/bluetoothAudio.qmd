@@ -1,0 +1,19 @@
+; Volume and test sound in the Bluetooth page of the system settings.
+; Needs bluetoothSettings.qmd by rmitchellscott, qt-command-executor and the files in
+; ~/.local/share/remarkable-bluetooth-audio
+; The numbers are the hashes of Settings.qml, root, Loader and payloadLoader.
+AFFECT [[12599552112012170435]]
+    TRAVERSE ?#[[6504254477]]
+        TRAVERSE [[7081645463424]]#[[5556919789846348618]]
+            LOCATE AFTER ALL
+            INSERT {
+                Loader {
+                    z: 10
+                    anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 90; rightMargin: 90 }
+                    active: root._btIndex !== undefined && root._selectedPage === root._btIndex
+                    source: "file:///home/root/.local/share/remarkable-bluetooth-audio/AudioPanel.qml"
+                }
+            }
+        END TRAVERSE
+    END TRAVERSE
+END AFFECT
