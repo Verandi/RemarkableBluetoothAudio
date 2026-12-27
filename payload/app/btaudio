@@ -3,6 +3,8 @@
 # See docs/btaudio.md for the commands. Answers are "key=value;key=value" lines.
 unset NOTIFY_SOCKET LD_PRELOAD
 D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+export HOME=${HOME:-/home/root}
+VOLUMES=$HOME/.config/remarkable-bluetooth-audio   # BlueALSA remembers the volumes here
 UNIT=remarkable-bluealsa; POLICY=/etc/dbus-1/system.d/org.bluealsa.conf
 PIDFILE=/tmp/btaudio.pid; LOG=/tmp/btaudio.log; WAKE=/sys/power/wake_lock; UNWAKE=/sys/power/wake_unlock
 
@@ -18,8 +20,10 @@ service() {
     cp "$D/org.bluealsa.conf" $POLICY || return 1
     busctl call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null
   fi
+  # /var/lib is in memory too: keep the volumes in the home folder instead
+  mkdir -p "$VOLUMES"; [ -e /var/lib/bluealsa ] || ln -s "$VOLUMES" /var/lib/bluealsa
   systemctl reset-failed $UNIT 2>/dev/null
-  systemd-run -q --collect --unit=$UNIT --setenv=LD_LIBRARY_PATH="$D/lib" "$D/bin/bluealsa" -p a2dp-source --loglevel=warning
+  systemd-run -q --collect --unit=$UNIT --setenv=LD_LIBRARY_PATH="$D/lib" "$D/bin/bluealsa" -p a2dp-source --initial-volume=50 --loglevel=warning
   for _ in 1 2 3 4 5 6; do cli status >/dev/null && return; sleep 0.5; done; return 1
 }
 pcm() { cli list-pcms | grep a2dpsrc/sink | head -n 1; }

@@ -66,7 +66,8 @@ install)
   exit 6;;
 uninstall)
   stop_audio
-  rm -rf $D; rm -f $Q/$QMD /etc/dbus-1/system.d/org.bluealsa.conf
+  rm -rf $D $H/.config/remarkable-bluetooth-audio; [ -L /var/lib/bluealsa ] && rm -f /var/lib/bluealsa
+  rm -f $Q/$QMD /etc/dbus-1/system.d/org.bluealsa.conf
   echo "Restarting the interface (up to a minute)..."
   restart && echo "Removed. The Bluetooth page by rmitchellscott is still there: to remove it too, delete bluetoothSettings.qmd and bluetooth.rcc from $Q." || { echo "The interface did not restart cleanly: reboot the tablet."; exit 6; };;
 *) exit 2;;

@@ -47,7 +47,7 @@ The installer checks the tablet first. If something is missing, it says what and
 
 1. Open **Settings > Bluetooth** and turn it on.
 2. Put the headphones in pairing mode, tap **Scan for devices**, then the headphones and **Pair**.
-3. The audio panel appears at the bottom once they are connected. Lower the volume before the first test.
+3. The audio panel appears at the bottom once they are connected. The volume starts at 50% and is remembered for each device.
 
 ## Good to know
 
@@ -64,6 +64,7 @@ The tablet has a Bluetooth chip and BlueZ, but no sound system at all: the kerne
 |---|---|
 | `~/.local/share/remarkable-bluetooth-audio/` | `btaudio`, the panel, the programs and libraries from Debian |
 | `~/xovi/exthome/qt-resource-rebuilder/` | `bluetoothAudio.qmd`, which adds the panel to the page |
+| `~/.config/remarkable-bluetooth-audio/` | The volume of each device |
 | `/etc/dbus-1/system.d/org.bluealsa.conf` | Lets BlueALSA start. This folder is in memory: the file disappears with a reboot |
 
 The system partition is not changed. The programs aren't in this repository: the installer downloads them from Debian 13, at the versions listed in [`payload/packages.txt`](payload/packages.txt), and checks each one against its SHA-256.
