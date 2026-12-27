@@ -4,7 +4,7 @@ Sound from your reMarkable to Bluetooth headphones and speakers, set up from the
 
 The Bluetooth page of the settings gets a volume control and a test sound. Other programs can send audio through one command, [`btaudio`](docs/btaudio.md).
 
-> **Works on** reMarkable Paper Pro Move with software **3.29.1.0**, the only tablet it has been tested on. The Paper Pro has Bluetooth too and may work. The reMarkable 1 and 2 have no Bluetooth.
+> **Works on** reMarkable Paper Pro Move with software **3.29.1.0**, the only tablet it has been tested on, with two pairs of headphones (X7 and JBL TUNE660NC). The Paper Pro has Bluetooth too and may work. The reMarkable 1 and 2 have no Bluetooth.
 
 <p align="center"><img src="images/settings.png" width="360" alt="The Bluetooth page in Settings, with the volume and the test sound at the bottom"></p>
 
