@@ -18,7 +18,11 @@ The panel follows the language of the tablet: Italian, as above, or English for 
 - [**@asivery**](https://github.com/asivery): [xovi](https://github.com/asivery/xovi), [qt-resource-rebuilder and qt-command-executor](https://github.com/asivery/rm-xovi-extensions).
 - [**@arkq**](https://github.com/arkq) (Arkadiusz Bokowy): [BlueALSA](https://github.com/arkq/bluez-alsa), which sends the audio to the headphones.
 - [**Debian**](https://www.debian.org/), for the ready-made programs.
-- [**@audreyt**](https://github.com/audreyt): [rm-music](https://github.com/audreyt/rm-music), an independent project that brought BlueALSA to the Paper Pro Move first.
+- [**@audreyt**](https://github.com/audreyt): [rm-music](https://github.com/audreyt/rm-music), an earlier, independent project that also uses BlueALSA on the Paper Pro Move.
+
+## Support
+
+If you find this useful, you can [☕ **buy me a coffee with PayPal**](https://paypal.me/ansferRem). Thank you!
 
 ## Install
 
@@ -52,6 +56,7 @@ The installer checks the tablet first. If something is missing, it says what and
 ## Good to know
 
 - **Battery:** while headphones are connected, the Bluetooth page can keep the tablet awake. Disconnect them, or turn Bluetooth off, when you have finished.
+- **Two devices at once:** the sound goes to only one of them, the first in the system's list. To choose, disconnect the other.
 - **After a reboot** Bluetooth is off. Start xovi and turn it on from Settings.
 - **After a software update**, run `~/xovi/rebuild_hashtable` and the installer again. It refuses to install on a version it doesn't fit.
 - **The first sound** after a pause may take a few seconds: some headphones close the audio channel when idle, and `btaudio` tries again.
